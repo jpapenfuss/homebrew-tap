@@ -1,8 +1,8 @@
 class Sshcfg < Formula
   desc "Terminal UI for ~/.ssh/config"
   homepage "https://github.com/jpapenfuss/sshcfg"
-  url "https://github.com/jpapenfuss/sshcfg/releases/download/v0.1.1/sshcfg"
-  sha256 "bf698a0402c377bc93deb270eeea2963830b463666935b545c86da7abead822c"
+  url "https://github.com/jpapenfuss/sshcfg/releases/download/v0.1.2/sshcfg"
+  sha256 "85b011e5464667ff8f0cc076ce096817d323d46fed2334b36354f5c9ff26c046"
   license "MIT"
 
   uses_from_macos "python"
