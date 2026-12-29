@@ -1,0 +1,33 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: ${{ matrix.on }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        on: [macos-latest, ubuntu-latest]
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # not always on the PATH on Ubuntu
+      - run: echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+        if: runner.os == 'Linux'
+      # a real tap needs a git repository, and this commit instead of what's on main
+      - run: brew tap jpapenfuss/tap "$PWD"
+      # goes first, Homebrew trusts the formula because of it
+      - run: brew install jpapenfuss/tap/sshcfg
+      - run: brew test jpapenfuss/tap/sshcfg
+      - run: brew audit --strict --online jpapenfuss/tap/sshcfg
